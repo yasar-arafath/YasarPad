@@ -1,0 +1,169 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Color palette (Dark) -->
+  <Color x:Key="App.BackgroundColor">#FF0B0F14</Color>
+  <Color x:Key="App.SurfaceColor">#FF11161D</Color>
+  <Color x:Key="App.BorderColor">#FF1F2732</Color>
+  <Color x:Key="App.ForegroundColor">#FFE5E7EB</Color>
+  <Color x:Key="App.SubtleColor">#FFA0A8B0</Color>
+  <Color x:Key="App.AccentColor">#FF60A5FA</Color>
+
+  <!-- Brushes -->
+  <SolidColorBrush x:Key="App.BackgroundBrush" Color="{StaticResource App.BackgroundColor}" />
+  <SolidColorBrush x:Key="App.SurfaceBrush" Color="{StaticResource App.SurfaceColor}" />
+  <SolidColorBrush x:Key="App.BorderBrush" Color="{StaticResource App.BorderColor}" />
+  <SolidColorBrush x:Key="App.ForegroundBrush" Color="{StaticResource App.ForegroundColor}" />
+  <SolidColorBrush x:Key="App.SubtleBrush" Color="{StaticResource App.SubtleColor}" />
+  <SolidColorBrush x:Key="App.AccentBrush" Color="{StaticResource App.AccentColor}" />
+  <!-- Define colors for hover/checked to reference safely -->
+  <Color x:Key="App.MenuHoverColor">#221F2A35</Color>
+  <Color x:Key="App.MenuCheckedColor">#332563EB</Color>
+  <SolidColorBrush x:Key="App.MenuHoverBrush" Color="{StaticResource App.MenuHoverColor}" />
+  <SolidColorBrush x:Key="App.MenuCheckedBrush" Color="{StaticResource App.MenuCheckedColor}" />
+
+  <!-- Override system menu colors so submenus/popups are themed -->
+  <SolidColorBrush x:Key="{x:Static SystemColors.MenuBrushKey}" Color="{StaticResource App.SurfaceColor}"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.MenuBarBrushKey}" Color="{StaticResource App.SurfaceColor}"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.MenuTextBrushKey}" Color="{StaticResource App.ForegroundColor}"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.MenuHighlightBrushKey}" Color="{StaticResource App.MenuCheckedColor}"/>
+
+  <!-- Generic selection highlight (used by some menu/focus paths) -->
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="{StaticResource App.MenuHoverColor}"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{StaticResource App.ForegroundColor}"/>
+
+  <!-- Inactive selection (used by some submenu/keyboard or inactive-window cases) -->
+<SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
+                 Color="{StaticResource App.MenuHoverColor}"/>
+<SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}"
+                 Color="{StaticResource App.ForegroundColor}"/>
+
+
+  <!-- Global text default -->
+  <Style TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+  </Style>
+
+  <!-- StatusBar styling -->
+  <Style TargetType="StatusBar">
+    <Setter Property="Background" Value="{DynamicResource App.SurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource App.BorderBrush}"/>
+  </Style>
+
+  <!-- Menu styling (subtle) -->
+  <Style TargetType="Menu">
+    <Setter Property="Background" Value="{DynamicResource App.SurfaceBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+  </Style>
+
+  <Style TargetType="MenuItem">
+  <!-- Use the dark surface by default -->
+  <Setter Property="Background" Value="{DynamicResource App.SurfaceBrush}"/>
+  <Setter Property="Padding" Value="8,4"/>
+  <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+
+  <Style.Triggers>
+    <Trigger Property="IsHighlighted" Value="True">
+      <Setter Property="Background" Value="{DynamicResource App.MenuHoverBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+    </Trigger>
+    <Trigger Property="IsChecked" Value="True">
+      <Setter Property="Background" Value="{DynamicResource App.MenuCheckedBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+    </Trigger>
+  </Style.Triggers>
+</Style>
+
+
+  <!-- Context menu (popup) styling -->
+  <Style TargetType="ContextMenu">
+    <Setter Property="Background" Value="{DynamicResource App.SurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource App.BorderBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+  </Style>
+
+  <!-- ToolTip styling for dark mode -->
+  <Style TargetType="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource App.SurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource App.BorderBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+  </Style>
+
+  <!-- TextBox defaults -->
+  <Style TargetType="TextBox">
+    <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource App.SurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource App.BorderBrush}"/>
+    <Setter Property="SelectionBrush" Value="{DynamicResource App.AccentBrush}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource App.AccentBrush}"/>
+  </Style>
+
+  <!-- Menu Separator -->
+  <Style TargetType="Separator">
+    <Setter Property="Margin" Value="4,3"/>
+    <Setter Property="Background" Value="{DynamicResource App.BorderBrush}"/>
+    <Setter Property="SnapsToDevicePixels" Value="True"/>
+  </Style>
+
+  <!-- Toolbar Buttons (rounded, subtle hover) -->
+  <Style x:Key="ToolbarButton" TargetType="Button">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource App.BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="10,6"/>
+    <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+            <ContentPresenter Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="{DynamicResource App.MenuHoverBrush}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="#332563EB"/>
+              <Setter Property="BorderBrush" TargetName="bd" Value="{DynamicResource App.AccentBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="ToolbarToggleButton" TargetType="ToggleButton">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource App.BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="10,6"/>
+    <Setter Property="Foreground" Value="{DynamicResource App.ForegroundBrush}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+            <ContentPresenter Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="{DynamicResource App.MenuHoverBrush}"/>
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="{DynamicResource App.MenuCheckedBrush}"/>
+              <Setter Property="BorderBrush" TargetName="bd" Value="{DynamicResource App.AccentBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+</ResourceDictionary>
